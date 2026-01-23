@@ -67,10 +67,10 @@ export default function Footer() {
           {/* Social Links (using Icons) */}
           <div className="flex space-x-6">
             {/* Replace Placeholder icons with actual imports from react-icons */}
-            <SocialIconLink href="" label="GitHub Profile" Icon={PlaceholderGithub} />
-            <SocialIconLink href="#" label="LinkedIn Profile" Icon={PlaceholderLinkedin} />
-            <SocialIconLink href="#" label="Instagram Profile" Icon={PlaceholderInstagram} />
-            {/* You can add more, e.g., Twitter, Dribbble, etc. */}
+            <SocialIconLink href="https://github.com/adhi28snsct" label="GitHub Profile" Icon={PlaceholderGithub} />
+            <SocialIconLink href="https://www.linkedin.com/in/adhithya-a-8a839425b/" label="LinkedIn Profile" Icon={PlaceholderLinkedin} />
+            <SocialIconLink href="https://www.instagram.com/the_sparkler._xx/?next=%2F" label="Instagram Profile" Icon={PlaceholderInstagram} />
+           
           </div>
         </div>
       </div>
