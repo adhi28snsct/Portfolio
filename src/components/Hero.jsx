@@ -32,7 +32,7 @@ export default function Hero() {
               <a href="#projects" className="flex items-center gap-2">View My Projects <MoveRight className="w-4 h-4" /></a>
             </Button>
             <Button variant="outline" size="lg" asChild className="h-14 px-8 rounded-2xl border-zinc-300 bg-white text-zinc-600 hover:bg-zinc-50 transition-all font-bold text-xs uppercase tracking-widest shadow-sm">
-              <a href="public/resume.pdf" target="_blank" className="flex items-center gap-2">Download Resume <FileText className="w-4 h-4 text-zinc-400" /></a>
+              <a href="/resume.pdf" target="_blank" className="flex items-center gap-2">Download Resume <FileText className="w-4 h-4 text-zinc-400" /></a>
             </Button>
           </motion.div>
         </div>
