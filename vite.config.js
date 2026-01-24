@@ -1,15 +1,13 @@
-// vite.config.js (or .ts)
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-// 👈 1. Import the new Tailwind Vite plugin
-import tailwindcss from '@tailwindcss/vite'; 
+import { defineConfig } from "vite"
+import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
+import path from "path"
 
 export default defineConfig({
-  plugins: [
-    react(), 
-    // 👈 2. Add the Tailwind plugin here
-    tailwindcss(), 
-  ],
-  // For v4, you often do NOT need a separate postcss config.
-  // If you have a separate postcss.config.js/cjs, you can usually delete it.
-});
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+})

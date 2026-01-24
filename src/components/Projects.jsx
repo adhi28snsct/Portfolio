@@ -26,7 +26,7 @@ const projects = [
     title: "Lead Management system",
     description:
       "A role-based lead management system with invite-only Google authentication, admin-controlled teams, secure Firestore rules, automated email notifications, and internal dashboards for sales operations.",
-    demo: null, // intentionally disabled
+    demo: null,
     code: null, // intentionally disabled
     images: [
       "/Dashboard.png",

@@ -2,7 +2,7 @@
 import React from "react";
 
 // Importing components
-import Navbar from "./components/NavBar";
+import { Navbar } from "./components/NavBar"
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
@@ -12,6 +12,8 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
+
+      
     <div className="min-h-screen bg-white text-slate-900">
       {/* Navigation Bar */}
       <Navbar />

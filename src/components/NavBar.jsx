@@ -1,118 +1,71 @@
-// src/components/Navbar.jsx
-import React, { useState } from "react";
-// Import Heroicons for better mobile toggle appearance and button icons
-import { Bars3Icon, XMarkIcon, CodeBracketIcon, ArrowRightOnRectangleIcon, DocumentArrowDownIcon } from '@heroicons/react/24/outline';
+import React from "react"
+import { Github, Linkedin, MoveUpRight, Command, LayoutGrid, Cpu, User, Menu } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Separator } from "@/components/ui/separator"
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
+const navLinks = [
+  { href: "#projects", label: "Projects", icon: <LayoutGrid className="w-4 h-4" /> },
+  { href: "#skills", label: "Stack", icon: <Cpu className="w-4 h-4" /> },
+  { href: "#about", label: "About", icon: <User className="w-4 h-4" /> },
+]
 
-  // Define common styles for consistency with previous components
-  const primaryButtonClasses = "inline-flex items-center space-x-1 px-4 py-2 text-sm font-semibold rounded-lg text-white bg-indigo-600 shadow-sm hover:bg-indigo-700 transition duration-150";
-  const secondaryButtonClasses = "inline-flex items-center space-x-1 text-sm border border-gray-300 rounded-lg px-4 py-2 text-gray-700 hover:bg-gray-50 transition duration-150";
-  
-  // Navigation Links Data
-  const navLinks = [
-    { href: "#projects", label: "Projects" },
-    { href: "#about", label: "About" },
-    { href: "#skills", label: "Skills" },
-  ];
-
-  // Helper to close menu on link click
-  const handleLinkClick = () => setOpen(false);
-
+export function Navbar() {
   return (
-    <nav className="w-full sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm transition-shadow duration-300">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        
-        {/* LEFT SIDE: Logo and Desktop Links */}
-        <div className="flex items-center gap-12">
-          
-          {/* Logo / Branding */}
-          <a href="#home" className="flex items-center text-xl font-extrabold text-gray-900 transition-colors hover:text-indigo-600">
-            <CodeBracketIcon className="w-6 h-6 text-indigo-600 mr-2" />
-            ADHITHYA A
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-6 px-4">
+      <nav className="flex items-center justify-between w-full max-w-5xl h-14 px-4 bg-white/70 backdrop-blur-xl border border-zinc-200/50 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+        <div className="flex items-center gap-4">
+          <a href="#home" className="flex items-center gap-2.5 group">
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-zinc-900 text-white transition-all group-hover:bg-indigo-600">
+              <Command className="w-4 h-4" />
+            </div>
+            <span className="text-[13px] font-bold tracking-tight text-zinc-900 uppercase hidden sm:block">
+              Adhithya A.
+            </span>
           </a>
-          
-          {/* Desktop Links */}
-          <div className="hidden md:flex space-x-7 text-sm font-medium text-gray-600">
-            {navLinks.map((link) => (
-              <a 
-                key={link.href}
-                href={link.href} 
-                className="hover:text-indigo-600 transition-colors relative group py-1"
-              >
-                {link.label}
-                {/* Underline hover effect */}
-                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-indigo-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
-              </a>
-            ))}
+        </div>
+
+        <div className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} className="px-4 py-2 text-[11px] font-bold text-zinc-500 uppercase tracking-widest transition-colors rounded-lg hover:text-zinc-900 hover:bg-zinc-100">
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-1">
+            <Button variant="ghost" size="icon" className="w-8 h-8 text-zinc-400 hover:text-zinc-900 rounded-lg" asChild>
+              <a href="https://github.com" target="_blank"><Github className="w-4 h-4" /></a>
+            </Button>
+            <Button variant="ghost" size="icon" className="w-8 h-8 text-zinc-400 hover:text-zinc-900 rounded-lg" asChild>
+              <a href="https://linkedin.com" target="_blank"><Linkedin className="w-4 h-4" /></a>
+            </Button>
+          </div>
+          <Separator orientation="vertical" className="hidden sm:block h-5 bg-zinc-200" />
+          <Button asChild className="h-9 px-4 rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 transition-all font-bold text-[11px] uppercase tracking-wider">
+            <a href="#contact">Connect <MoveUpRight className="ml-1.5 w-3.5 h-3.5" /></a>
+          </Button>
+
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="w-9 h-9 text-zinc-900"><Menu className="w-6 h-6" /></Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="bg-white border-zinc-200">
+                <SheetHeader><SheetTitle className="text-zinc-400 text-left font-mono text-[10px] uppercase">Menu</SheetTitle></SheetHeader>
+                <div className="flex flex-col gap-3 mt-8">
+                  {navLinks.map((link) => (
+                    <a key={link.href} href={link.href} className="flex items-center gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-100 hover:bg-zinc-100 transition-all uppercase text-xs font-bold tracking-widest text-zinc-900">
+                      {link.icon} {link.label}
+                    </a>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-
-        {/* RIGHT SIDE: Desktop Buttons */}
-        <div className="hidden md:flex items-center space-x-4">
-          <a 
-            href="/Adhithya%20A%20%20EY%20Resume.pdf"
-            target="_blank" 
-            rel="noopener noreferrer"
-            className={secondaryButtonClasses}
-          >
-            <DocumentArrowDownIcon className="w-4 h-4" />
-            <span>Resume</span>
-          </a>
-          
-          <a href="#contact" className={primaryButtonClasses}>
-            <span>Contact</span>
-            <ArrowRightOnRectangleIcon className="w-4 h-4 -rotate-90" />
-          </a>
-        </div>
-
-        {/* Mobile Toggle Button */}
-        <button
-          aria-expanded={open}
-          aria-label="Toggle menu"
-          className="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
-          onClick={() => setOpen((s) => !s)}
-        >
-          {open ? (
-            <XMarkIcon className="w-7 h-7" />
-          ) : (
-            <Bars3Icon className="w-7 h-7" />
-          )}
-        </button>
-      </div>
-
-      {/* Mobile Menu Panel (Better transition using specific height control) */}
-      <div className={`md:hidden overflow-hidden transition-[max-height] duration-300 ${open ? "max-h-96" : "max-h-0"}`}>
-        <div className="px-6 py-4 border-t border-gray-100 bg-white">
-          <div className="flex flex-col gap-3 font-medium text-gray-700">
-            {navLinks.map((link) => (
-              <a 
-                key={link.href}
-                href={link.href} 
-                onClick={handleLinkClick} 
-                className="py-2 hover:text-indigo-600 transition-colors border-b border-gray-50/50 last:border-b-0"
-              >
-                {link.label}
-              </a>
-            ))}
-            
-            <a 
-              href="/Adhithya%20A%20%20EY%20Resume.pdf" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="py-2 hover:text-indigo-600 transition-colors border-b border-gray-50/50"
-            >
-              Resume
-            </a>
-            
-            <a href="#contact" onClick={handleLinkClick} className={`${primaryButtonClasses} mt-2 justify-center`}>
-              <span>Contact Me</span>
-              <ArrowRightOnRectangleIcon className="w-4 h-4 -rotate-90" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </nav>
-  );
+      </nav>
+    </header>
+  )
 }
