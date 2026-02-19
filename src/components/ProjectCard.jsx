@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   ArrowUpRight,
@@ -8,7 +8,7 @@ import {
   Eye
 } from "lucide-react"
 
-// Tag color helper - Updated for a more refined palette
+/* ---------------- TAG COLOR HELPER ---------------- */
 const getTagColor = (tag) => {
   const t = tag.toLowerCase()
   if (t.includes("react")) return "bg-blue-50 text-blue-600 border-blue-100"
@@ -37,14 +37,30 @@ export default function ProjectCard({
 
   const previewImages = images.length ? images : image ? [image] : []
 
+  /* ---------------- MODAL UX ---------------- */
+  useEffect(() => {
+    if (!open) return
+    document.body.style.overflow = "hidden"
+
+    const onEsc = (e) => {
+      if (e.key === "Escape") setOpen(false)
+    }
+
+    window.addEventListener("keydown", onEsc)
+    return () => {
+      document.body.style.overflow = ""
+      window.removeEventListener("keydown", onEsc)
+    }
+  }, [open])
+
   return (
     <>
-      {/* CARD */}
+      {/* ================= PROJECT CARD ================= */}
       <motion.article
         whileHover={{ y: -6 }}
         className="group flex flex-col h-full bg-white rounded-[1.5rem] overflow-hidden border border-zinc-200/60 shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-all duration-500"
       >
-        {/* IMAGE SECTION */}
+        {/* IMAGE */}
         <div
           className="h-56 overflow-hidden bg-zinc-100 relative cursor-pointer group/img"
           onClick={() => previewImages.length && setOpen(true)}
@@ -63,9 +79,9 @@ export default function ProjectCard({
 
           {/* Hover Overlay */}
           <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-            <div className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 text-xs font-bold uppercase tracking-tighter text-zinc-900 shadow-xl translate-y-2 group-hover/img:translate-y-0 transition-transform">
+            <div className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 text-xs font-bold uppercase tracking-tight text-zinc-900 shadow-xl translate-y-2 group-hover/img:translate-y-0 transition-transform">
               <Eye className="w-3 h-3" />
-              View Gallery
+              View Details
             </div>
           </div>
 
@@ -76,16 +92,17 @@ export default function ProjectCard({
           )}
         </div>
 
-        {/* CONTENT SECTION */}
+        {/* CONTENT */}
         <div className="p-7 flex flex-col flex-grow">
           <div className="flex items-start justify-between gap-2 mb-3">
-            <h3 className="text-xl font-bold text-zinc-900 tracking-tight leading-none group-hover:text-indigo-600 transition-colors">
+            <h3 className="text-xl font-bold text-zinc-900 tracking-tight leading-snug group-hover:text-indigo-600 transition-colors">
               {title}
             </h3>
             <Layers className="w-4 h-4 text-zinc-300 shrink-0" />
           </div>
 
-          <p className="text-zinc-500 text-sm leading-relaxed line-clamp-3 font-normal">
+          {/* SHORT DESCRIPTION */}
+          <p className="text-zinc-500 text-sm leading-relaxed line-clamp-3">
             {description}
           </p>
 
@@ -100,7 +117,7 @@ export default function ProjectCard({
             {tags.slice(0, 5).map((tag) => (
               <span
                 key={tag}
-                className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-colors ${getTagColor(
+                className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${getTagColor(
                   tag
                 )}`}
               >
@@ -131,7 +148,7 @@ export default function ProjectCard({
                   className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-zinc-900 transition-colors"
                 >
                   <Code2 className="w-3.5 h-3.5" />
-                  Source
+                  Source Code
                 </a>
               )}
             </div>
@@ -139,22 +156,24 @@ export default function ProjectCard({
         </div>
       </motion.article>
 
-      {/* MODAL GALLERY */}
+      {/* ================= MODAL (FULL DETAILS) ================= */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
             className="fixed inset-0 bg-zinc-950/90 backdrop-blur-sm z-[100] flex items-center justify-center p-6 md:p-12"
           >
             <motion.div
               initial={{ scale: 0.95, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
-              className="bg-white rounded-[2rem] max-w-5xl w-full p-2 relative shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-[2rem] max-w-5xl w-full relative shadow-2xl overflow-hidden"
             >
-              {/* CLOSE BUTTON */}
+              {/* CLOSE */}
               <button
                 onClick={() => setOpen(false)}
                 className="absolute top-6 right-6 z-10 p-2 bg-white/80 backdrop-blur-md rounded-full text-zinc-900 hover:bg-zinc-900 hover:text-white transition-all shadow-sm"
@@ -162,36 +181,53 @@ export default function ProjectCard({
                 <X className="w-5 h-5" />
               </button>
 
-              {/* MAIN CONTENT AREA */}
-              <div className="flex flex-col">
-                <div className="p-4">
-                   <img
-                    src={previewImages[activeImg]}
-                    className="w-full max-h-[60vh] object-contain rounded-2xl bg-zinc-50"
-                    alt="project"
-                  />
-                </div>
+              {/* IMAGE */}
+              <div className="p-6">
+                <img
+                  src={previewImages[activeImg]}
+                  alt="project preview"
+                  className="w-full max-h-[60vh] object-contain rounded-2xl bg-zinc-50"
+                />
+              </div>
 
-                {/* THUMBNAILS - Reimagined as a sleek strip */}
-                {previewImages.length > 1 && (
-                  <div className="px-8 pb-6 flex gap-3 overflow-x-auto no-scrollbar">
-                    {previewImages.map((img, i) => (
-                      <img
-                        key={i}
-                        src={img}
-                        onClick={() => setActiveImg(i)}
-                        className={`h-16 w-24 object-cover rounded-xl cursor-pointer border-2 transition-all duration-300 ${
-                          activeImg === i
-                            ? "border-indigo-500 scale-105 shadow-md"
-                            : "border-zinc-100 grayscale hover:grayscale-0"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                )}
-                
-                <div className="px-8 pb-8">
-                    <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-zinc-400">Project View / {activeImg + 1} of {previewImages.length}</p>
+              {/* THUMBNAILS */}
+              {previewImages.length > 1 && (
+                <div className="px-8 flex gap-3 overflow-x-auto no-scrollbar">
+                  {previewImages.map((img, i) => (
+                    <img
+                      key={i}
+                      src={img}
+                      onClick={() => setActiveImg(i)}
+                      className={`h-16 w-24 object-cover rounded-xl cursor-pointer border-2 transition-all ${
+                        activeImg === i
+                          ? "border-indigo-500 scale-105 shadow-md"
+                          : "border-zinc-100 grayscale hover:grayscale-0"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {/* FULL DETAILS */}
+              <div className="px-8 py-8 border-t border-zinc-100">
+                <h4 className="text-sm font-bold uppercase tracking-widest text-zinc-900 mb-4">
+                  About this project
+                </h4>
+                <p className="text-sm text-zinc-600 leading-relaxed mb-6">
+                  {description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${getTagColor(
+                        tag
+                      )}`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </motion.div>

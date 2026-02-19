@@ -9,12 +9,12 @@ export default function Contact() {
       id="contact"
       className="py-24 px-6 md:px-12 bg-white relative overflow-hidden"
     >
-      {/* Structural Accents */}
+      {/* Decorative Accents */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-zinc-200 to-transparent" />
       <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-indigo-50/60 rounded-full blur-[120px] -z-10" />
 
       <div className="max-w-2xl mx-auto text-center relative z-10">
-        {/* Title & Badge */}
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -26,15 +26,15 @@ export default function Contact() {
             variant="outline"
             className="mb-6 border-zinc-200 bg-zinc-50 text-indigo-600 text-[10px] uppercase tracking-[0.3em] px-4 py-1.5 rounded-full"
           >
-            Get In Touch
+            Let’s Connect
           </Badge>
 
           <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 tracking-tighter mb-6">
-            Let’s Connect
+            Have a project or opportunity?
           </h2>
         </motion.div>
 
-        {/* Subtitle */}
+        {/* Main Message */}
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -42,16 +42,20 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-lg text-zinc-500 mb-4 leading-relaxed font-light"
         >
-          I’m open to freelance work, internships, and full-time roles.
+          I help startups and businesses build modern, scalable web applications.
           <br className="hidden md:block" />
-          Feel free to reach out through email or WhatsApp.
+          Open to freelance projects and real-world product development.
         </motion.p>
 
-        <p className="text-sm text-zinc-400 mb-12">
+        <p className="text-sm text-zinc-400 mb-10">
+          Also open to full-time software development roles.
+        </p>
+
+        <p className="text-xs text-zinc-400 mb-12">
           Usually replies within a few hours
         </p>
 
-        {/* Contact Cards */}
+        {/* Contact Options */}
         <div className="grid gap-4 sm:grid-cols-1 max-w-md mx-auto">
           {/* Email */}
           <motion.a
@@ -71,8 +75,8 @@ export default function Contact() {
               </div>
 
               <div className="text-left">
-                <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest leading-none mb-1">
-                  Email Me
+                <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1">
+                  Email
                 </p>
                 <span className="text-sm md:text-base font-bold text-zinc-800 tracking-tight">
                   adhithyaarul28@gmail.com
@@ -103,7 +107,7 @@ export default function Contact() {
               </div>
 
               <div className="text-left">
-                <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest leading-none mb-1">
+                <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1">
                   WhatsApp
                 </p>
                 <span className="text-sm md:text-base font-bold text-zinc-800 tracking-tight">
@@ -116,15 +120,16 @@ export default function Contact() {
           </motion.a>
         </div>
 
-        {/* Bottom Micro-copy */}
+        {/* Footer Microcopy */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
+          viewport={{ once: true }}
           className="mt-16 flex items-center justify-center gap-2 text-zinc-400 text-[10px] uppercase tracking-[0.4em]"
         >
           <Send className="w-3 h-3" />
-          Based in India • Worldwide Remote
+          Based in India • Available Worldwide (Remote)
         </motion.div>
       </div>
     </section>
