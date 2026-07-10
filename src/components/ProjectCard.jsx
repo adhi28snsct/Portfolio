@@ -1,26 +1,34 @@
-import React, { useEffect, useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
   Code2,
   X,
   Layers,
-  Eye
-} from "lucide-react"
+  Eye,
+} from "lucide-react";
 
 /* ---------------- TAG COLOR HELPER ---------------- */
 const getTagColor = (tag) => {
-  const t = tag.toLowerCase()
-  if (t.includes("react")) return "bg-blue-50 text-blue-600 border-blue-100"
-  if (t.includes("tailwind")) return "bg-sky-50 text-sky-600 border-sky-100"
+  const t = tag.toLowerCase();
+
+  if (t.includes("react"))
+    return "bg-blue-50 text-blue-600 border-blue-100";
+
+  if (t.includes("tailwind"))
+    return "bg-sky-50 text-sky-600 border-sky-100";
+
   if (t.includes("node") || t.includes("express"))
-    return "bg-emerald-50 text-emerald-600 border-emerald-100"
+    return "bg-emerald-50 text-emerald-600 border-emerald-100";
+
   if (t.includes("mongo"))
-    return "bg-green-50 text-green-600 border-green-100"
+    return "bg-green-50 text-green-600 border-green-100";
+
   if (t.includes("firebase"))
-    return "bg-orange-50 text-orange-600 border-orange-100"
-  return "bg-zinc-50 text-zinc-600 border-zinc-100"
-}
+    return "bg-orange-50 text-orange-600 border-orange-100";
+
+  return "bg-zinc-50 text-zinc-600 border-zinc-100";
+};
 
 export default function ProjectCard({
   title,
@@ -29,29 +37,33 @@ export default function ProjectCard({
   code,
   image,
   images = [],
+  video,
   tags = [],
   note,
 }) {
-  const [open, setOpen] = useState(false)
-  const [activeImg, setActiveImg] = useState(0)
+  const [open, setOpen] = useState(false);
+  const [activeImg, setActiveImg] = useState(0);
 
-  const previewImages = images.length ? images : image ? [image] : []
+  const previewImages =
+    images.length > 0 ? images : image ? [image] : [];
 
   /* ---------------- MODAL UX ---------------- */
   useEffect(() => {
-    if (!open) return
-    document.body.style.overflow = "hidden"
+    if (!open) return;
+
+    document.body.style.overflow = "hidden";
 
     const onEsc = (e) => {
-      if (e.key === "Escape") setOpen(false)
-    }
+      if (e.key === "Escape") setOpen(false);
+    };
 
-    window.addEventListener("keydown", onEsc)
+    window.addEventListener("keydown", onEsc);
+
     return () => {
-      document.body.style.overflow = ""
-      window.removeEventListener("keydown", onEsc)
-    }
-  }, [open])
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onEsc);
+    };
+  }, [open]);
 
   return (
     <>
@@ -63,7 +75,12 @@ export default function ProjectCard({
         {/* IMAGE */}
         <div
           className="h-56 overflow-hidden bg-zinc-100 relative cursor-pointer group/img"
-          onClick={() => previewImages.length && setOpen(true)}
+          onClick={() => {
+            if (previewImages.length) {
+              setActiveImg(0);
+              setOpen(true);
+            }
+          }}
         >
           {previewImages.length ? (
             <img
@@ -98,14 +115,16 @@ export default function ProjectCard({
             <h3 className="text-xl font-bold text-zinc-900 tracking-tight leading-snug group-hover:text-indigo-600 transition-colors">
               {title}
             </h3>
+
             <Layers className="w-4 h-4 text-zinc-300 shrink-0" />
           </div>
 
-          {/* SHORT DESCRIPTION */}
+          {/* DESCRIPTION */}
           <p className="text-zinc-500 text-sm leading-relaxed line-clamp-3">
             {description}
           </p>
 
+          {/* NOTE */}
           {note && (
             <p className="mt-4 text-[10px] text-zinc-400 font-mono uppercase tracking-widest border-l-2 border-indigo-100 pl-3">
               {note}
@@ -140,6 +159,7 @@ export default function ProjectCard({
                   Live Demo
                 </a>
               )}
+
               {code && (
                 <a
                   href={code}
@@ -156,7 +176,7 @@ export default function ProjectCard({
         </div>
       </motion.article>
 
-      {/* ================= MODAL (FULL DETAILS) ================= */}
+      {/* ================= MODAL ================= */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -164,7 +184,7 @@ export default function ProjectCard({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 bg-zinc-950/90 backdrop-blur-sm z-[100] flex items-center justify-center p-6 md:p-12"
+            className="fixed inset-0 bg-zinc-950/90 backdrop-blur-sm z-[100] flex items-center justify-center p-6 md:p-12 overflow-y-auto"
           >
             <motion.div
               initial={{ scale: 0.95, y: 20 }}
@@ -181,14 +201,16 @@ export default function ProjectCard({
                 <X className="w-5 h-5" />
               </button>
 
-              {/* IMAGE */}
-              <div className="p-6">
-                <img
-                  src={previewImages[activeImg]}
-                  alt="project preview"
-                  className="w-full max-h-[60vh] object-contain rounded-2xl bg-zinc-50"
-                />
-              </div>
+              {/* MAIN IMAGE */}
+              {previewImages.length > 0 && (
+                <div className="p-6">
+                  <img
+                    src={previewImages[activeImg]}
+                    alt="project preview"
+                    className="w-full max-h-[60vh] object-contain rounded-2xl bg-zinc-50"
+                  />
+                </div>
+              )}
 
               {/* THUMBNAILS */}
               {previewImages.length > 1 && (
@@ -197,6 +219,7 @@ export default function ProjectCard({
                     <img
                       key={i}
                       src={img}
+                      alt={`thumbnail-${i}`}
                       onClick={() => setActiveImg(i)}
                       className={`h-16 w-24 object-cover rounded-xl cursor-pointer border-2 transition-all ${
                         activeImg === i
@@ -208,11 +231,30 @@ export default function ProjectCard({
                 </div>
               )}
 
-              {/* FULL DETAILS */}
-              <div className="px-8 py-8 border-t border-zinc-100">
+              {/* VIDEO */}
+              {video && (
+                <div className="px-8 pt-8">
+                  <video
+                    controls
+                    className="w-full rounded-2xl bg-black shadow-sm"
+                  >
+                    <source
+                      src={video}
+                      type="video/mp4"
+                    />
+
+                    Your browser does not support the video
+                    tag.
+                  </video>
+                </div>
+              )}
+
+              {/* DETAILS */}
+              <div className="px-8 py-8 border-t border-zinc-100 mt-8">
                 <h4 className="text-sm font-bold uppercase tracking-widest text-zinc-900 mb-4">
                   About this project
                 </h4>
+
                 <p className="text-sm text-zinc-600 leading-relaxed mb-6">
                   {description}
                 </p>
@@ -235,5 +277,5 @@ export default function ProjectCard({
         )}
       </AnimatePresence>
     </>
-  )
+  );
 }
