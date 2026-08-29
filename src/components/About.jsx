@@ -1,191 +1,476 @@
-import React from "react";
-import { 
-  Code2, 
-  GraduationCap, 
-  Cloud, 
-  CheckCircle2, 
-  MapPin, 
-  Briefcase, 
-  Terminal,
-  ChevronRight
+import React, { useEffect, useRef } from "react";
+import {
+  ArrowUpRight,
+  Code2,
+  Rocket,
+  GraduationCap,
+  Briefcase,
+  Zap,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+gsap.registerPlugin(ScrollTrigger);
+
+/* ─────────────────────────────────────────────
+   STAT COUNTER
+   ───────────────────────────────────────────── */
+function StatItem({ value, label }) {
+  return (
+    <div className="about-stat flex flex-col items-center text-center px-6 py-5">
+      <span className="text-[2.5rem] sm:text-[3rem] font-sora font-extrabold text-[#111] leading-none tracking-[-0.04em]">
+        {value}
+      </span>
+      <span className="text-[10px] font-mono text-[#111]/40 uppercase tracking-[0.2em] mt-2 whitespace-pre-line leading-snug">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   JOURNEY CARD — heynesh style
+   ───────────────────────────────────────────── */
+function JourneyCard({ year, title, description, icon: Icon, tags }) {
+  return (
+    <div className="journey-card relative bg-[#FAFAF5] border border-[#111]/[0.06] rounded-[1.5rem] p-7 sm:p-8 shadow-sm hover:shadow-lg transition-all duration-500 group w-full max-w-[480px]">
+      {/* Large Year */}
+      <div className="flex items-start justify-between mb-4">
+        <span className="text-[3.5rem] sm:text-[4.2rem] font-sora font-extrabold text-[#FFFF23] leading-none tracking-[-0.04em]">
+          '{year}
+        </span>
+        <div className="w-10 h-10 rounded-full bg-[#111] flex items-center justify-center mt-2">
+          <Icon className="w-4.5 h-4.5 text-[#FFFF23]" strokeWidth={2} />
+        </div>
+      </div>
+
+      {/* Title */}
+      <h3 className="text-lg sm:text-xl font-sora font-extrabold text-[#111] tracking-tight leading-snug mb-3">
+        {title}
+      </h3>
+
+      {/* Description */}
+      <p className="text-[13px] sm:text-sm text-[#111]/55 font-normal leading-[1.7] mb-5">
+        {description}
+      </p>
+
+      {/* Tags Row */}
+      {tags && tags.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 pt-1 border-t border-[#111]/[0.06]">
+          <div className="flex flex-wrap gap-1.5 mt-4">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1 rounded-full bg-[#111]/[0.04] border border-[#111]/[0.06] text-[10px] font-mono text-[#111]/45 uppercase tracking-wider"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   CURVED CONNECTOR (SVG segment between cards)
+   ───────────────────────────────────────────── */
+function CurvedConnector({ direction = "left-to-right" }) {
+  // direction: describes curve flow from top card side to bottom card side
+  const isLTR = direction === "left-to-right";
+
+  return (
+    <div className="connector-segment relative w-full h-24 sm:h-32 lg:h-36 flex items-center justify-center pointer-events-none select-none">
+      <svg
+        className="w-full h-full max-w-2xl"
+        viewBox="0 0 600 120"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        {/* Faint background curve */}
+        <path
+          d={
+            isLTR
+              ? "M150,0 C150,60 450,60 450,120"
+              : "M450,0 C450,60 150,60 150,120"
+          }
+          stroke="#111"
+          strokeOpacity="0.06"
+          strokeWidth="2"
+          fill="none"
+        />
+        {/* Main visible curve */}
+        <path
+          d={
+            isLTR
+              ? "M150,0 C150,60 450,60 450,120"
+              : "M450,0 C450,60 150,60 150,120"
+          }
+          stroke="#111"
+          strokeOpacity="0.18"
+          strokeWidth="2"
+          fill="none"
+          strokeLinecap="round"
+          className="connector-path"
+        />
+      </svg>
+      {/* Yellow dot at midpoint */}
+      <div className="timeline-dot absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#FFFF23] border-[3px] border-[#111] z-10 shadow-md" />
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   MAIN ABOUT SECTION
+   ───────────────────────────────────────────── */
 export default function About() {
-  // Skills & highlights (Original Content Preserved)
-  const skills = [
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Heading reveal
+      gsap.from(".about-heading-line", {
+        y: "100%",
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".about-heading-area",
+          start: "top 78%",
+        },
+      });
+
+      // Bio text
+      gsap.from(".about-bio-text", {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".about-bio-area",
+          start: "top 80%",
+        },
+      });
+
+      // Stats
+      gsap.from(".about-stat", {
+        y: 20,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".about-stats-row",
+          start: "top 85%",
+        },
+      });
+
+      // Each journey card appears on scroll from its side
+      document.querySelectorAll(".journey-item").forEach((item, i) => {
+        const isLeft = i % 2 === 0;
+        gsap.from(item.querySelector(".journey-card"), {
+          x: isLeft ? -80 : 80,
+          y: 30,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 85%",
+          },
+        });
+      });
+
+      // Connector curves draw in
+      document.querySelectorAll(".connector-segment").forEach((seg) => {
+        const path = seg.querySelector(".connector-path");
+        if (path) {
+          const len = path.getTotalLength();
+          gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+          gsap.to(path, {
+            strokeDashoffset: 0,
+            duration: 1.2,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: seg,
+              start: "top 88%",
+            },
+          });
+        }
+
+        // Dot pop-in
+        const dot = seg.querySelector(".timeline-dot");
+        if (dot) {
+          gsap.from(dot, {
+            scale: 0,
+            duration: 0.5,
+            ease: "back.out(3)",
+            scrollTrigger: {
+              trigger: seg,
+              start: "top 80%",
+            },
+          });
+        }
+      });
+
+      // Skills
+      gsap.from(".about-skill", {
+        scale: 0.7,
+        opacity: 0,
+        duration: 0.3,
+        stagger: 0.03,
+        ease: "back.out(2)",
+        scrollTrigger: {
+          trigger: ".about-skills-area",
+          start: "top 85%",
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const milestones = [
     {
-      icon: Code2,
-      text: "Strong in React, Next.js, and modern UI engineering",
-    },
-    {
+      year: "22",
+      title: "Started my AI & ML journey",
+      description:
+        "Started my B.Tech in Artificial Intelligence & Machine Learning at SNS College of Technology. While learning AI, I became increasingly interested in building real products with code.",
       icon: GraduationCap,
-      text: "Experience with Tailwind CSS, Figma, and responsive design",
+      tags: ["AI & ML", "Python", "SNS College"],
     },
+
     {
-      icon: Cloud,
-      text: "Hands-on with Firebase, REST APIs, and cloud deployments",
+      year: "23",
+      title: "Found my way into full-stack",
+      description:
+        "Started going beyond coursework and focused on web development. Learned JavaScript, React, Node.js and MongoDB, and began building complete applications instead of just individual features.",
+      icon: Code2,
+      tags: ["JavaScript", "React", "Node.js", "MongoDB"],
     },
+
     {
-      icon: CheckCircle2,
-      text: "Focus on performance, accessibility (a11y), and clean code",
+      year: "24",
+      title: "Started building for real users",
+      description:
+        "Moved from learning projects to real-world development. Built client-facing applications, worked with modern frontend and backend technologies, and learned what it actually takes to ship software.",
+      icon: Briefcase,
+      tags: ["Full Stack", "Client Projects", "MERN"],
+    },
+
+    {
+      year: "25",
+      title: "Built production systems",
+      description:
+        "Started working on larger systems including SaaS platforms, CRM and lead management workflows, authentication, role-based access, integrations and cloud automation.",
+      icon: Rocket,
+      tags: ["SaaS", "CRM", "RBAC", "Firebase"],
+    },
+
+    {
+      year: "26",
+      title: "From developer to builder",
+      description:
+        "Founded AdaptWeb and started building products of my own — from high-performance websites to business tools and the Website Cost Calculator. Today, I'm focused on building useful products, solving real problems and shipping faster.",
+      icon: Zap,
+      tags: ["AdaptWeb", "Next.js", "SaaS", "AI"],
     },
   ];
 
-  // Quick facts (Original Content Preserved)
-  const quickInfo = [
-    {
-      label: "Location",
-      value: "India",
-      icon: MapPin,
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-    },
-    {
-      label: "Available For",
-      value: "Freelance / Remote / Full-Time",
-      icon: Briefcase,
-      color: "text-emerald-600",
-      bg: "bg-emerald-50",
-    },
-    {
-      label: "Specialization",
-      value: "Full Stack Web Development",
-      icon: Code2,
-      color: "text-indigo-600",
-      bg: "bg-indigo-50",
-    },
-    {
-      label: "Tech Stack",
-      value: "React, Next.js, Node.js, MongoDB, Firebase",
-      icon: Terminal,
-      color: "text-rose-600",
-      bg: "bg-rose-50",
-    },
+  const skills = [
+    "React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS",
+    "Node.js", "Express", "Firebase", "MongoDB", "Firestore",
+    "REST APIs", "GSAP", "Framer Motion", "Vercel", "Git",
+    "Figma", "Chart.js", "JWT Auth", "RBAC", "Cloud Functions",
   ];
 
   return (
-    <section id="about" className="py-24 px-6 md:px-12 bg-white relative">
-      {/* Decorative top border */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-zinc-200 to-transparent" />
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative overflow-hidden"
+      style={{ backgroundColor: "#EDECDA" }}
+    >
+      {/* Top border */}
+      <div className="absolute top-0 inset-x-0 h-px bg-[#111]/10" />
 
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16 items-start">
-        
-        {/* LEFT CONTENT */}
-        <div className="lg:col-span-7">
-          <div className="flex flex-col items-start">
-            <Badge variant="outline" className="mb-4 border-indigo-100 bg-indigo-50/50 text-indigo-600 text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-md">
-              Biography
-            </Badge>
-
-            <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 tracking-tighter mb-8">
-              About Me
-            </h2>
-
-            <div className="space-y-6 text-zinc-600 text-lg leading-relaxed">
-              <p>
-                I’m a{" "}
-                <strong className="text-zinc-900 font-semibold underline decoration-indigo-100 decoration-4 underline-offset-4">
-                  Full Stack Web Developer
-                </strong>{" "}
-                with hands-on experience building and deploying{" "}
-                <strong className="text-zinc-900 font-semibold">
-                  production-ready web applications
-                </strong>{" "}
-                using modern JavaScript frameworks and cloud technologies. I enjoy
-                turning real-world problems into scalable, maintainable software
-                with clean UI and well-structured backend systems.
-              </p>
-
-              <p>
-                I’ve built and deployed multiple full-stack projects, including a{" "}
-                <strong className="text-zinc-900 font-semibold">Blog Platform</strong>,{" "}
-                <strong className="text-zinc-900 font-semibold ml-1">
-                  Excel Analytics Platform
-                </strong>, and a{" "}
-                <strong className="text-zinc-900 font-semibold ml-1">
-                  Lead Management System
-                </strong>. My work includes authentication, REST API development, database
-                design, and end-to-end cloud deployment.
-              </p>
-
-              <p className="text-base text-zinc-500">
-                I have hands-on experience with{" "}
-                <strong className="text-zinc-800 font-medium">Next.js</strong> for building modern,
-                scalable web applications and{" "}
-                <strong className="text-zinc-800 font-medium">Firebase</strong> for authentication,
-                real-time data, and backend services. I focus on writing clean,
-                readable code and building fast, user-friendly interfaces.
-              </p>
-            </div>
-
-            <ul className="mt-10 grid sm:grid-cols-2 gap-4 w-full">
-              {skills.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <li 
-                    key={index} 
-                    className="flex items-start p-4 rounded-xl border border-zinc-100 bg-zinc-50/30 hover:bg-white hover:shadow-sm transition-all group"
-                  >
-                    <Icon className="w-5 h-5 text-indigo-500 mr-3 flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-                    <span className="text-sm font-medium text-zinc-700 leading-tight">
-                      {item.text}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+      {/* ══════════════════════════════════════════
+          SECTION 1: HEADING + BIO + STATS
+          ══════════════════════════════════════════ */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-28 sm:pt-36 pb-20 sm:pb-24">
+        {/* Tag */}
+        <div className="mb-8">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#111] text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#FFFF23]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFFF23] animate-pulse" />
+            About me
           </div>
         </div>
 
-        {/* RIGHT INFO CARD */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28">
-          <div className="bg-white rounded-3xl p-8 border border-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.03)] relative overflow-hidden group transition-all duration-500 hover:shadow-indigo-500/5">
-            {/* Corner Decorative Accent */}
-            <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-50/50 rounded-bl-[4rem] -z-10 group-hover:bg-indigo-100/50 transition-colors" />
+        {/* Heading */}
+        <div className="about-heading-area mb-14 sm:mb-20 max-w-4xl">
+          <h2 className="text-[2.4rem] sm:text-[3.8rem] lg:text-[4.8rem] font-sora font-extrabold tracking-[-0.04em] leading-[1.06]">
+            <span className="about-heading-line block overflow-hidden">
+              <span className="block text-[#111]">Building digital</span>
+            </span>
+            <span className="about-heading-line block overflow-hidden">
+              <span className="block text-[#111]">products that drive</span>
+            </span>
+            <span className="about-heading-line block overflow-hidden">
+              <span
+                className="block"
+                style={{
+                  background: "linear-gradient(266deg, #3d3d3d 12%, #000 93%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                real business results.
+              </span>
+            </span>
+          </h2>
+        </div>
 
-            <h3 className="text-xl font-bold text-zinc-900 mb-6 flex items-center gap-2">
-              <span className="w-1.5 h-6 bg-indigo-600 rounded-full" />
-              Developer Quick Facts
+        {/* Bio + Stats Row */}
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Bio Text */}
+          <div className="about-bio-area lg:col-span-7 space-y-6">
+            <p className="about-bio-text text-xl sm:text-2xl font-sora font-medium text-[#111] leading-[1.55] tracking-[-0.01em]">
+              I'm{" "}
+              <strong className="font-extrabold">Adhithya A</strong>, a Full
+              Stack Developer and the founder of{" "}
+              <strong className="font-extrabold underline decoration-[#FFFF23] decoration-[3px] underline-offset-4">
+                AdaptWeb
+              </strong>
+              , currently pursuing B.Tech in AI & ML at{" "}
+              <strong className="font-bold">SNS College of Technology</strong>.
+            </p>
+            <p className="about-bio-text text-base sm:text-lg text-[#111]/60 font-normal leading-[1.7]">
+              I specialize in crafting production-grade SaaS platforms, enterprise
+              CRM systems, and high-performance web applications that deliver
+              measurable ROI.
+            </p>
+
+            {/* CTA */}
+            <div className="about-bio-text pt-2">
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#111] text-white font-sora font-bold text-xs uppercase tracking-[0.15em] hover:bg-[#FFFF23] hover:text-[#111] transition-all duration-400 shadow-lg"
+              >
+                <span>Available for Hire</span>
+                <ArrowUpRight
+                  className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  strokeWidth={2.5}
+                />
+              </a>
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="about-stats-row lg:col-span-5 grid grid-cols-2 gap-px bg-[#111]/[0.06] rounded-[1.5rem] overflow-hidden border border-[#111]/[0.06]">
+            <div className="bg-[#EDECDA]">
+              <StatItem value="10+" label={"Production\nProjects"} />
+            </div>
+            <div className="bg-[#EDECDA]">
+              <StatItem value="3+" label={"Years of\nExperience"} />
+            </div>
+            <div className="bg-[#EDECDA]">
+              <StatItem value="15+" label={"Happy\nClients"} />
+            </div>
+            <div className="bg-[#EDECDA]">
+              <StatItem value="99%" label={"Client\nSatisfaction"} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── DIVIDER ── */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+        <div className="h-px bg-[#111]/10" />
+      </div>
+
+      {/* ══════════════════════════════════════════
+          SECTION 2: JOURNEY TIMELINE
+          (heynesh.com diagonal flow design)
+          ══════════════════════════════════════════ */}
+      <div className="timeline-section max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-28">
+        {/* Section Label */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#111]/10 bg-[#E8E7D0] text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#111]/50 mb-5">
+            My Journey
+          </div>
+          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-sora font-extrabold text-[#111] tracking-[-0.03em] leading-[1.08]">
+            The path so far
+          </h3>
+        </div>
+
+        {/* Journey Flow — alternating cards with curved connectors */}
+        <div className="flex flex-col items-center">
+          {milestones.map((milestone, i) => {
+            const isLeft = i % 2 === 0;
+            const isLast = i === milestones.length - 1;
+            // Determine connector direction
+            // After a left card, curve goes left-to-right (to reach right card)
+            // After a right card, curve goes right-to-left (to reach left card)
+            const connectorDir = isLeft ? "left-to-right" : "right-to-left";
+
+            return (
+              <React.Fragment key={milestone.year}>
+                {/* Card Row — offset left or right */}
+                <div
+                  className={`journey-item w-full flex ${isLeft
+                      ? "justify-start lg:justify-start lg:pl-8"
+                      : "justify-end lg:justify-end lg:pr-8"
+                    }`}
+                >
+                  <JourneyCard {...milestone} />
+                </div>
+
+                {/* Curved Connector to next card */}
+                {!isLast && <CurvedConnector direction={connectorDir} />}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ── DIVIDER ── */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+        <div className="h-px bg-[#111]/10" />
+      </div>
+
+      {/* ══════════════════════════════════════════
+          SECTION 3: TECH STACK
+          ══════════════════════════════════════════ */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-24 pb-28 sm:pb-36">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-20 items-start">
+          {/* Left */}
+          <div className="lg:col-span-4">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#111]/10 bg-[#E8E7D0] text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#111]/50 mb-5">
+              Tech Stack
+            </div>
+            <h3 className="text-3xl sm:text-4xl font-sora font-extrabold text-[#111] tracking-[-0.03em] leading-[1.1] mb-4">
+              Tools &<br />
+              Technologies
             </h3>
+            <p className="text-sm text-[#111]/45 leading-relaxed max-w-xs">
+              Battle-tested across 10+ production projects and real-world client
+              engagements.
+            </p>
+          </div>
 
-            <div className="space-y-5">
-              {quickInfo.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between group/item"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className={`w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center transition-transform group-hover/item:rotate-6`}>
-                        <Icon className={`w-5 h-5 ${item.color}`} />
-                      </div>
-                      <div>
-                        <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest leading-none mb-1.5">
-                          {item.label}
-                        </p>
-                        <p className="text-sm font-bold text-zinc-800 tracking-tight leading-none">
-                          {item.value}
-                        </p>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-zinc-200 group-hover/item:text-indigo-400 transition-colors" />
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Bottom Status Badge */}
-            <div className="mt-8 pt-6 border-t border-zinc-100">
-               <div className="flex items-center justify-center gap-2 p-3 bg-zinc-900 rounded-xl text-white shadow-lg transition-transform hover:scale-[1.02]">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                  </span>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Live & Ready to work</span>
-               </div>
-            </div>
+          {/* Skill Tags */}
+          <div className="about-skills-area lg:col-span-8 flex flex-wrap gap-2.5 items-start content-start">
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                className="about-skill px-5 py-2.5 rounded-full border border-[#111]/[0.07] bg-[#E8E7D0] hover:bg-[#111] hover:text-[#FFFF23] hover:border-transparent text-[#111]/60 text-xs sm:text-[13px] font-sora font-semibold tracking-tight cursor-default transition-all duration-300 select-none"
+              >
+                {skill}
+              </span>
+            ))}
           </div>
         </div>
       </div>

@@ -1,34 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
+import React, { useState, useRef } from "react";
+import ReactDOM from "react-dom";
+import { 
+  ExternalLink, 
+  Github, 
+  Play, 
+  X, 
+  Sparkles, 
   ArrowUpRight,
-  Code2,
-  X,
-  Layers,
-  Eye,
+  Maximize2,
+  ChevronRight
 } from "lucide-react";
-
-/* ---------------- TAG COLOR HELPER ---------------- */
-const getTagColor = (tag) => {
-  const t = tag.toLowerCase();
-
-  if (t.includes("react"))
-    return "bg-blue-50 text-blue-600 border-blue-100";
-
-  if (t.includes("tailwind"))
-    return "bg-sky-50 text-sky-600 border-sky-100";
-
-  if (t.includes("node") || t.includes("express"))
-    return "bg-emerald-50 text-emerald-600 border-emerald-100";
-
-  if (t.includes("mongo"))
-    return "bg-green-50 text-green-600 border-green-100";
-
-  if (t.includes("firebase"))
-    return "bg-orange-50 text-orange-600 border-orange-100";
-
-  return "bg-zinc-50 text-zinc-600 border-zinc-100";
-};
 
 export default function ProjectCard({
   title,
@@ -38,244 +19,323 @@ export default function ProjectCard({
   image,
   images = [],
   video,
+  videos = [],
   tags = [],
   note,
+  category,
+  index = 0,
 }) {
-  const [open, setOpen] = useState(false);
-  const [activeImg, setActiveImg] = useState(0);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("screenshots");
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
 
-  const previewImages =
-    images.length > 0 ? images : image ? [image] : [];
+  const galleryImages = images.length > 0 ? images : image ? [image] : [];
+  const galleryVideos = videos.length > 0 ? videos : video ? [video] : [];
 
-  /* ---------------- MODAL UX ---------------- */
-  useEffect(() => {
-    if (!open) return;
-
-    document.body.style.overflow = "hidden";
-
-    const onEsc = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-
-    window.addEventListener("keydown", onEsc);
-
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onEsc);
-    };
-  }, [open]);
+  const indexFormatted = index + 1 < 10 ? `0${index + 1}` : `${index + 1}`;
 
   return (
     <>
-      {/* ================= PROJECT CARD ================= */}
-      <motion.article
-        whileHover={{ y: -6 }}
-        className="group flex flex-col h-full bg-white rounded-[1.5rem] overflow-hidden border border-zinc-200/60 shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-all duration-500"
+      {/* HEYNESH-STYLE WORK CARD */}
+      <article
+        onClick={() => setModalOpen(true)}
+        className="group relative w-[320px] sm:w-[420px] md:w-[460px] lg:w-[500px] h-[440px] sm:h-[540px] lg:h-[600px] rounded-[2.5rem] bg-[#141416] border border-white/10 hover:border-white/30 transition-all duration-500 overflow-hidden cursor-pointer shrink-0 flex flex-col justify-between select-none shadow-2xl"
       >
-        {/* IMAGE */}
-        <div
-          className="h-56 overflow-hidden bg-zinc-100 relative cursor-pointer group/img"
-          onClick={() => {
-            if (previewImages.length) {
-              setActiveImg(0);
-              setOpen(true);
-            }
-          }}
-        >
-          {previewImages.length ? (
+        {/* BACKGROUND MEDIA — Inset padded container */}
+        <div className="absolute inset-3 sm:inset-4 bottom-[140px] sm:bottom-[160px] z-0 rounded-[2rem] overflow-hidden bg-zinc-900">
+          {galleryVideos.length > 0 ? (
+            <video
+              src={galleryVideos[0]}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover filter brightness-[0.9] group-hover:brightness-100 group-hover:scale-105 transition-all duration-700"
+            />
+          ) : galleryImages.length > 0 ? (
             <img
-              src={previewImages[0]}
-              alt={`${title} preview`}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              src={galleryImages[0]}
+              alt={title}
+              className="w-full h-full object-cover filter brightness-[0.9] group-hover:brightness-100 group-hover:scale-105 transition-all duration-700"
             />
           ) : (
-            <div className="h-full flex items-center justify-center text-zinc-400 font-mono text-xs uppercase tracking-widest">
-              No Preview Available
-            </div>
+            <div className="w-full h-full bg-zinc-800" />
           )}
 
-          {/* Hover Overlay */}
-          <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-            <div className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 text-xs font-bold uppercase tracking-tight text-zinc-900 shadow-xl translate-y-2 group-hover/img:translate-y-0 transition-transform">
-              <Eye className="w-3 h-3" />
-              View Details
-            </div>
-          </div>
-
-          {!demo && !code && (
-            <div className="absolute top-4 left-4 bg-zinc-900/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-white/10">
-              Private
-            </div>
-          )}
+          {/* Subtle bottom gradient for blending */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141416]/60 via-transparent to-transparent" />
         </div>
 
-        {/* CONTENT */}
-        <div className="p-7 flex flex-col flex-grow">
-          <div className="flex items-start justify-between gap-2 mb-3">
-            <h3 className="text-xl font-bold text-zinc-900 tracking-tight leading-snug group-hover:text-indigo-600 transition-colors">
-              {title}
-            </h3>
-
-            <Layers className="w-4 h-4 text-zinc-300 shrink-0" />
+        {/* 1. TOP OVERLAY BAR — sits on top of inset media */}
+        <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 z-10 p-4 sm:p-5 flex items-center justify-between gap-3">
+          {/* Index Number Badge */}
+          <div className="w-9 h-9 rounded-full border border-white/25 bg-black/50 backdrop-blur-md flex items-center justify-center font-mono text-[11px] font-bold text-white shadow-lg">
+            {indexFormatted}
           </div>
 
-          {/* DESCRIPTION */}
-          <p className="text-zinc-500 text-sm leading-relaxed line-clamp-3">
-            {description}
-          </p>
-
-          {/* NOTE */}
-          {note && (
-            <p className="mt-4 text-[10px] text-zinc-400 font-mono uppercase tracking-widest border-l-2 border-indigo-100 pl-3">
-              {note}
-            </p>
-          )}
-
-          {/* TAGS */}
-          <div className="mt-auto pt-6 flex flex-wrap gap-2">
-            {tags.slice(0, 5).map((tag) => (
+          {/* Tech Tag Pills */}
+          <div className="flex flex-wrap justify-end gap-1.5 max-w-[70%]">
+            {tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${getTagColor(
-                  tag
-                )}`}
+                className="px-2.5 py-1 rounded-full border border-white/20 bg-black/50 backdrop-blur-md text-[9px] font-mono text-white/90 uppercase tracking-wider"
               >
                 {tag}
               </span>
             ))}
           </div>
-
-          {/* ACTIONS */}
-          {(demo || code) && (
-            <div className="mt-6 pt-6 border-t border-zinc-50 flex items-center gap-6">
-              {demo && (
-                <a
-                  href={demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-zinc-900 hover:text-indigo-600 transition-colors"
-                >
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                  Live Demo
-                </a>
-              )}
-
-              {code && (
-                <a
-                  href={code}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-zinc-900 transition-colors"
-                >
-                  <Code2 className="w-3.5 h-3.5" />
-                  Source Code
-                </a>
-              )}
-            </div>
-          )}
         </div>
-      </motion.article>
 
-      {/* ================= MODAL ================= */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 bg-zinc-950/90 backdrop-blur-sm z-[100] flex items-center justify-center p-6 md:p-12 overflow-y-auto"
+        {/* 2. BOTTOM INFO BAR — below the media area */}
+        <div className="relative z-10 px-5 sm:px-6 pb-5 sm:pb-6 pt-2 flex items-end justify-between gap-4 w-full mt-auto">
+          {/* Title & Description */}
+          <div className="flex-1 min-w-0">
+            <div className="text-[9px] font-mono text-[#D4FF00] uppercase tracking-[0.2em] mb-1 font-bold">
+              {category}
+            </div>
+            <h3 className="text-lg sm:text-xl font-sora font-extrabold text-white tracking-tight leading-tight mb-1.5 group-hover:text-[#D4FF00] transition-colors truncate">
+              {title}
+            </h3>
+            <p className="text-[11px] sm:text-xs text-white/55 font-normal leading-relaxed line-clamp-2">
+              {description}
+            </p>
+          </div>
+
+          {/* Neon Circle Arrow Button */}
+          <div className="w-11 h-11 rounded-full border border-white/20 bg-white/10 text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#D4FF00] group-hover:border-[#D4FF00] group-hover:text-black group-hover:scale-110 shadow-xl">
+            <ArrowUpRight className="w-4.5 h-4.5 stroke-[2.5]" />
+          </div>
+        </div>
+      </article>
+
+      {/* ═══════════════════════════════════════════
+          FULL-SCREEN BROADER VIEW MODAL
+          ═══════════════════════════════════════════ */}
+      {modalOpen && (
+        <ModalPortal onClose={() => setModalOpen(false)}>
+          <div
+            className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6"
+            onClick={() => setModalOpen(false)}
           >
-            <motion.div
-              initial={{ scale: 0.95, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
+            <div
+              className="relative w-full max-w-6xl bg-[#111113] border border-white/10 rounded-[2rem] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-[2rem] max-w-5xl w-full relative shadow-2xl overflow-hidden"
             >
-              {/* CLOSE */}
-              <button
-                onClick={() => setOpen(false)}
-                className="absolute top-6 right-6 z-10 p-2 bg-white/80 backdrop-blur-md rounded-full text-zinc-900 hover:bg-zinc-900 hover:text-white transition-all shadow-sm"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              {/* MAIN IMAGE */}
-              {previewImages.length > 0 && (
-                <div className="p-6">
-                  <img
-                    src={previewImages[activeImg]}
-                    alt="project preview"
-                    className="w-full max-h-[60vh] object-contain rounded-2xl bg-zinc-50"
-                  />
+              {/* ── MODAL HEADER ── */}
+              <div className="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-white/10 shrink-0">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-10 h-10 rounded-full bg-[#D4FF00] text-black flex items-center justify-center font-mono text-xs font-extrabold shrink-0">
+                    {indexFormatted}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[9px] font-mono text-[#D4FF00] uppercase tracking-[0.25em] font-bold block">
+                      {category}
+                    </span>
+                    <h3 className="text-lg sm:text-2xl font-sora font-extrabold text-white truncate">
+                      {title}
+                    </h3>
+                  </div>
                 </div>
-              )}
 
-              {/* THUMBNAILS */}
-              {previewImages.length > 1 && (
-                <div className="px-8 flex gap-3 overflow-x-auto no-scrollbar">
-                  {previewImages.map((img, i) => (
-                    <img
-                      key={i}
-                      src={img}
-                      alt={`thumbnail-${i}`}
-                      onClick={() => setActiveImg(i)}
-                      className={`h-16 w-24 object-cover rounded-xl cursor-pointer border-2 transition-all ${
-                        activeImg === i
-                          ? "border-indigo-500 scale-105 shadow-md"
-                          : "border-zinc-100 grayscale hover:grayscale-0"
-                      }`}
-                    />
-                  ))}
-                </div>
-              )}
+                <button
+                  onClick={() => setModalOpen(false)}
+                  className="w-10 h-10 rounded-full bg-white/10 text-white hover:bg-[#D4FF00] hover:text-black transition-all flex items-center justify-center shrink-0"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-              {/* VIDEO */}
-              {video && (
-                <div className="px-8 pt-8">
-                  <video
-                    controls
-                    className="w-full rounded-2xl bg-black shadow-sm"
-                  >
-                    <source
-                      src={video}
-                      type="video/mp4"
-                    />
+              {/* ── SCROLLABLE CONTENT ── */}
+              <div className="overflow-y-auto flex-1 px-6 sm:px-8 py-6">
 
-                    Your browser does not support the video
-                    tag.
-                  </video>
-                </div>
-              )}
-
-              {/* DETAILS */}
-              <div className="px-8 py-8 border-t border-zinc-100 mt-8">
-                <h4 className="text-sm font-bold uppercase tracking-widest text-zinc-900 mb-4">
-                  About this project
-                </h4>
-
-                <p className="text-sm text-zinc-600 leading-relaxed mb-6">
+                {/* Description */}
+                <p className="text-sm sm:text-base text-white/70 leading-relaxed mb-6 max-w-3xl">
                   {description}
                 </p>
 
-                <div className="flex flex-wrap gap-2">
+                {/* Note badge */}
+                {note && (
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D4FF00]/10 border border-[#D4FF00]/20 text-[11px] font-mono text-[#D4FF00] mb-6">
+                    <Sparkles className="w-3 h-3" />
+                    {note}
+                  </div>
+                )}
+
+                {/* Tech Tags */}
+                <div className="flex flex-wrap gap-2 mb-8">
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${getTagColor(
-                        tag
-                      )}`}
+                      className="px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-[10px] font-mono text-white/70 uppercase tracking-wider"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
+
+                {/* ── MEDIA TABS ── */}
+                <div className="flex items-center gap-2 mb-5">
+                  {galleryImages.length > 0 && (
+                    <button
+                      onClick={() => setActiveTab("screenshots")}
+                      className={`px-5 py-2.5 text-xs font-sora font-bold rounded-full transition-all ${
+                        activeTab === "screenshots"
+                          ? "bg-[#D4FF00] text-black"
+                          : "bg-white/5 text-white/50 hover:text-white border border-white/10"
+                      }`}
+                    >
+                      Screenshots ({galleryImages.length})
+                    </button>
+                  )}
+                  {galleryVideos.length > 0 && (
+                    <button
+                      onClick={() => setActiveTab("videos")}
+                      className={`px-5 py-2.5 text-xs font-sora font-bold rounded-full transition-all ${
+                        activeTab === "videos"
+                          ? "bg-[#D4FF00] text-black"
+                          : "bg-white/5 text-white/50 hover:text-white border border-white/10"
+                      }`}
+                    >
+                      Videos ({galleryVideos.length})
+                    </button>
+                  )}
+                </div>
+
+                {/* ── SCREENSHOTS TAB ── */}
+                {activeTab === "screenshots" && galleryImages.length > 0 && (
+                  <div className="flex flex-col gap-4">
+                    {/* Main Image — auto-sizes to media */}
+                    <div className="relative w-full rounded-2xl overflow-hidden bg-black/50 border border-white/10 flex items-center justify-center" style={{ maxHeight: "60vh" }}>
+                      <img
+                        src={galleryImages[currentImageIndex]}
+                        alt={`${title} screenshot ${currentImageIndex + 1}`}
+                        className="max-w-full max-h-[60vh] object-contain"
+                      />
+                      {/* Image counter */}
+                      <div className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono text-white/80">
+                        {currentImageIndex + 1} / {galleryImages.length}
+                      </div>
+                    </div>
+
+                    {/* Thumbnails */}
+                    {galleryImages.length > 1 && (
+                      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                        {galleryImages.map((img, i) => (
+                          <button
+                            key={i}
+                            onClick={() => setCurrentImageIndex(i)}
+                            className={`w-24 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                              currentImageIndex === i
+                                ? "border-[#D4FF00] scale-105 shadow-lg shadow-[#D4FF00]/20"
+                                : "border-white/10 opacity-50 hover:opacity-100"
+                            }`}
+                          >
+                            <img src={img} alt="" className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* ── VIDEOS TAB ── */}
+                {activeTab === "videos" && galleryVideos.length > 0 && (
+                  <div className="flex flex-col gap-4">
+                    <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-white/10 flex items-center justify-center" style={{ maxHeight: "60vh" }}>
+                      <video
+                        key={galleryVideos[currentVideoIndex]}
+                        src={galleryVideos[currentVideoIndex]}
+                        controls
+                        autoPlay
+                        className="max-w-full max-h-[60vh] object-contain"
+                      />
+                    </div>
+
+                    {galleryVideos.length > 1 && (
+                      <div className="flex items-center gap-2">
+                        {galleryVideos.map((_, i) => (
+                          <button
+                            key={i}
+                            onClick={() => setCurrentVideoIndex(i)}
+                            className={`px-4 py-2 rounded-full text-xs font-sora font-bold border transition-all ${
+                              currentVideoIndex === i
+                                ? "bg-[#D4FF00] text-black border-[#D4FF00]"
+                                : "bg-white/5 text-white/50 border-white/10 hover:text-white"
+                            }`}
+                          >
+                            Demo #{i + 1}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              {/* ── MODAL FOOTER ── */}
+              <div className="px-6 sm:px-8 py-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 shrink-0 bg-[#0c0c0e]">
+                <div className="flex items-center gap-3">
+                  {demo && (
+                    <a
+                      href={demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#D4FF00] hover:bg-[#c2ed00] text-black font-sora font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-full shadow-lg transition-all hover:scale-105"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {code && (
+                    <a
+                      href={code}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white font-sora font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-full transition-all"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      <span>Source Code</span>
+                    </a>
+                  )}
+                </div>
+
+                <span className="text-[10px] font-mono text-white/35 uppercase tracking-wider">
+                  {category} • AdaptWeb
+                </span>
+              </div>
+
+            </div>
+          </div>
+        </ModalPortal>
+      )}
     </>
   );
+}
+
+/* ─────────────────────────────────────────────
+   MODAL PORTAL — renders at document.body,
+   locks scroll, supports ESC key
+   ───────────────────────────────────────────── */
+function ModalPortal({ children, onClose }) {
+  const portalRef = useRef(null);
+
+  React.useEffect(() => {
+    // Lock body scroll
+    const original = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    // ESC key handler
+    const handleKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKey);
+
+    return () => {
+      document.body.style.overflow = original;
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [onClose]);
+
+  return ReactDOM.createPortal(children, document.body);
 }
