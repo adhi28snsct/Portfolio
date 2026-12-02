@@ -250,20 +250,20 @@ export default function About() {
 
     {
       year: "25",
-      title: "Built production systems",
+      title: "Joined CSpocket as AI Software Developer Intern",
       description:
-        "Started working on larger systems including SaaS platforms, CRM and lead management workflows, authentication, role-based access, integrations and cloud automation.",
+        "Joined CSpocket IT Solutions as an AI Software Developer Intern, contributing to the development of Lead Drive, a production lead management system. Worked on lead management workflows, role-based access control, authentication, follow-up automation, Firebase integration and real-world business operations.",
       icon: Rocket,
-      tags: ["SaaS", "CRM", "RBAC", "Firebase"],
+      tags: ["Next.js", "React", "Firebase", "CRM", "RBAC"],
     },
 
     {
       year: "26",
-      title: "From developer to builder",
+      title: "Started Freelancing with AdaptWeb",
       description:
-        "Founded AdaptWeb and started building products of my own — from high-performance websites to business tools and the Website Cost Calculator. Today, I'm focused on building useful products, solving real problems and shipping faster.",
+        "Started my freelance journey under the name AdaptWeb, providing web development and digital solutions for businesses. Working directly with clients, managing projects from requirements to deployment, building modern websites and developing practical business tools. Focused on growing AdaptWeb while strengthening my skills as a full-stack developer.",
       icon: Zap,
-      tags: ["AdaptWeb", "Next.js", "SaaS", "AI"],
+      tags: ["AdaptWeb", "Freelancing", "Next.js", "Client Projects"],
     },
   ];
 
@@ -401,8 +401,8 @@ export default function About() {
                 {/* Card Row — offset left or right */}
                 <div
                   className={`journey-item w-full flex ${isLeft
-                      ? "justify-start lg:justify-start lg:pl-8"
-                      : "justify-end lg:justify-end lg:pr-8"
+                    ? "justify-start lg:justify-start lg:pl-8"
+                    : "justify-end lg:justify-end lg:pr-8"
                     }`}
                 >
                   <JourneyCard {...milestone} />
