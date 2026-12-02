@@ -215,19 +215,6 @@ export default function About() {
           });
         }
       });
-
-      // Skills
-      gsap.from(".about-skill", {
-        scale: 0.7,
-        opacity: 0,
-        duration: 0.3,
-        stagger: 0.03,
-        ease: "back.out(2)",
-        scrollTrigger: {
-          trigger: ".about-skills-area",
-          start: "top 85%",
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -280,13 +267,6 @@ export default function About() {
     },
   ];
 
-  const skills = [
-    "React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS",
-    "Node.js", "Express", "Firebase", "MongoDB", "Firestore",
-    "REST APIs", "GSAP", "Framer Motion", "Vercel", "Git",
-    "Figma", "Chart.js", "JWT Auth", "RBAC", "Cloud Functions",
-  ];
-
   return (
     <section
       ref={sectionRef}
@@ -305,7 +285,7 @@ export default function About() {
         <div className="mb-8">
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#111] text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#FFFF23]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#FFFF23] animate-pulse" />
-            About me
+            About Me
           </div>
         </div>
 
@@ -374,7 +354,7 @@ export default function About() {
               <StatItem value="10+" label={"Production\nProjects"} />
             </div>
             <div className="bg-[#EDECDA]">
-              <StatItem value="3+" label={"Years of\nExperience"} />
+              <StatItem value="1+" label={"Years of\nExperience"} />
             </div>
             <div className="bg-[#EDECDA]">
               <StatItem value="15+" label={"Happy\nClients"} />
@@ -433,45 +413,6 @@ export default function About() {
               </React.Fragment>
             );
           })}
-        </div>
-      </div>
-
-      {/* ── DIVIDER ── */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="h-px bg-[#111]/10" />
-      </div>
-
-      {/* ══════════════════════════════════════════
-          SECTION 3: TECH STACK
-          ══════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-24 pb-28 sm:pb-36">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-20 items-start">
-          {/* Left */}
-          <div className="lg:col-span-4">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#111]/10 bg-[#E8E7D0] text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#111]/50 mb-5">
-              Tech Stack
-            </div>
-            <h3 className="text-3xl sm:text-4xl font-sora font-extrabold text-[#111] tracking-[-0.03em] leading-[1.1] mb-4">
-              Tools &<br />
-              Technologies
-            </h3>
-            <p className="text-sm text-[#111]/45 leading-relaxed max-w-xs">
-              Battle-tested across 10+ production projects and real-world client
-              engagements.
-            </p>
-          </div>
-
-          {/* Skill Tags */}
-          <div className="about-skills-area lg:col-span-8 flex flex-wrap gap-2.5 items-start content-start">
-            {skills.map((skill) => (
-              <span
-                key={skill}
-                className="about-skill px-5 py-2.5 rounded-full border border-[#111]/[0.07] bg-[#E8E7D0] hover:bg-[#111] hover:text-[#FFFF23] hover:border-transparent text-[#111]/60 text-xs sm:text-[13px] font-sora font-semibold tracking-tight cursor-default transition-all duration-300 select-none"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </section>

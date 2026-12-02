@@ -350,10 +350,10 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Card 2: 3+ Years Experience */}
+            {/* Card 2: 1+ Years Experience */}
             <div className="bg-[#E4E3CF]/75 backdrop-blur-xl border border-[#111]/[0.08] rounded-[1.6rem] p-3.5 flex items-center gap-3.5 shadow-sm">
               <div className="text-2xl font-sora font-extrabold text-[#FFFF23] bg-[#111] w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 leading-none">
-                3+
+                1
               </div>
               <div>
                 <div className="text-xs font-sora font-extrabold text-[#111] leading-snug">
@@ -402,6 +402,8 @@ export default function Hero() {
           <div ref={navLeftRef} className="flex flex-col gap-1.5 pointer-events-auto max-w-xs">
             <div className="flex items-center gap-3 text-xs font-sora font-extrabold text-[#111] uppercase tracking-wider">
               <a href="#hero" className="hover:text-[#111] transition-colors">HOME</a>
+              <span className="text-[#111]/30">|</span>
+              <a href="#experience" className="hover:text-[#111] transition-colors">EXPERIENCE</a>
               <span className="text-[#111]/30">|</span>
               <a href="#about" className="hover:text-[#111] transition-colors">ABOUT ME</a>
             </div>

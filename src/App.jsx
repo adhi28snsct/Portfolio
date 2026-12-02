@@ -8,6 +8,7 @@ import { Navbar } from "./components/NavBar";
 import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
@@ -74,6 +75,7 @@ export default function App() {
       {/* 2. SUBSEQUENT SECTIONS: Offset on desktop to give room to the fixed sidebar */}
       <div className="lg:pl-[300px] xl:pl-[320px] bg-[#EDECDA] transition-all duration-300">
         <main>
+          <Experience />
           <About />
           <Projects />
           <Skills />

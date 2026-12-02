@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Home, User, Briefcase, Code, Mail, ArrowUpRight, Menu, X } from "lucide-react";
+import { Home, User, Briefcase, Layers, Code, Mail, ArrowUpRight, Menu, X } from "lucide-react";
 
 const navItems = [
   { href: "#hero", label: "Home", icon: Home },
+  { href: "#experience", label: "Experience", icon: Briefcase },
   { href: "#about", label: "About", icon: User },
-  { href: "#projects", label: "Projects", icon: Briefcase },
+  { href: "#projects", label: "Projects", icon: Layers },
   { href: "#skills", label: "Skills", icon: Code },
   { href: "#contact", label: "Contact", icon: Mail },
 ];
@@ -16,7 +17,7 @@ export function Navbar() {
 
   useEffect(() => {
     const updateActiveSection = () => {
-      const sections = ["hero", "about", "projects", "skills", "contact"];
+      const sections = ["hero", "experience", "about", "projects", "skills", "contact"];
       const scrollY = window.scrollY;
 
       // 1. Top of page -> Hero

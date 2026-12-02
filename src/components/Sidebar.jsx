@@ -3,6 +3,7 @@ import {
   Home,
   User,
   Briefcase,
+  Layers,
   Code,
   Mail,
   ArrowUpRight,
@@ -19,10 +20,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const navItems = [
   { href: "#hero", num: "01", label: "HOME", icon: Home, id: "hero" },
-  { href: "#about", num: "02", label: "ABOUT", icon: User, id: "about" },
-  { href: "#projects", num: "03", label: "PROJECTS", icon: Briefcase, id: "projects" },
-  { href: "#skills", num: "04", label: "SKILLS", icon: Code, id: "skills" },
-  { href: "#contact", num: "05", label: "CONTACT", icon: Mail, id: "contact" },
+  { href: "#experience", num: "02", label: "EXPERIENCE", icon: Briefcase, id: "experience" },
+  { href: "#about", num: "03", label: "ABOUT", icon: User, id: "about" },
+  { href: "#projects", num: "04", label: "PROJECTS", icon: Layers, id: "projects" },
+  { href: "#skills", num: "05", label: "SKILLS", icon: Code, id: "skills" },
+  { href: "#contact", num: "06", label: "CONTACT", icon: Mail, id: "contact" },
 ];
 
 export default function Sidebar() {
@@ -45,7 +47,7 @@ export default function Sidebar() {
         return;
       }
 
-      const sections = ["hero", "about", "projects", "skills", "contact"];
+      const sections = ["hero", "experience", "about", "projects", "skills", "contact"];
       const triggerPoint = window.innerHeight * 0.38;
       for (let i = 0; i < sections.length; i++) {
         const el = document.getElementById(sections[i]);
@@ -128,7 +130,7 @@ export default function Sidebar() {
             <div className="text-[9px] font-mono uppercase text-[#111]/45 tracking-wider mt-1">Projects</div>
           </div>
           <div className="p-2 rounded-xl bg-[#111]/[0.03]">
-            <div className="text-lg font-sora font-extrabold text-[#111] leading-none">3+</div>
+            <div className="text-lg font-sora font-extrabold text-[#111] leading-none">1+</div>
             <div className="text-[9px] font-mono uppercase text-[#111]/45 tracking-wider mt-1">Years Exp</div>
           </div>
         </div>
