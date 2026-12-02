@@ -115,8 +115,8 @@ export default function Sidebar() {
             </div>
           </div>
           <p className="text-[11px] font-sora text-[#111]/65 font-medium leading-[1.5]">
-            Full Stack Developer & Founder of{" "}
-            <strong className="text-[#111] font-extrabold">AdaptWeb</strong>. Delivering digital products that merge technical excellence and high ROI.
+            Full Stack Developer building modern web applications and delivering client-focused digital solutions through{" "}
+            <strong className="text-[#111] font-extrabold">AdaptWeb</strong>.
           </p>
         </div>
 
@@ -147,11 +147,10 @@ export default function Sidebar() {
               <a
                 key={item.id}
                 href={item.href}
-                className={`group flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-sora font-bold tracking-wider transition-all duration-300 ${
-                  isActive
-                    ? "bg-[#FFFF23] text-[#111] font-extrabold shadow-sm scale-[1.02]"
-                    : "text-[#111]/60 hover:text-[#111] hover:bg-[#111]/5"
-                }`}
+                className={`group flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-sora font-bold tracking-wider transition-all duration-300 ${isActive
+                  ? "bg-[#FFFF23] text-[#111] font-extrabold shadow-sm scale-[1.02]"
+                  : "text-[#111]/60 hover:text-[#111] hover:bg-[#111]/5"
+                  }`}
               >
                 <div className="flex items-center gap-2.5">
                   <span className={`text-[10px] font-mono ${isActive ? "text-[#111]" : "text-[#111]/40"}`}>
@@ -161,9 +160,8 @@ export default function Sidebar() {
                   <span>{item.label}</span>
                 </div>
                 <ArrowUpRight
-                  className={`w-3 h-3 transition-transform ${
-                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  }`}
+                  className={`w-3 h-3 transition-transform ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    }`}
                 />
               </a>
             );
@@ -183,7 +181,7 @@ export default function Sidebar() {
               <Zap className="w-3.5 h-3.5 text-[#111] fill-[#FFFF23]" /> ADAPTWEB
             </div>
             <div className="text-[9px] text-[#111]/45 uppercase tracking-wider mt-0.5">
-              Founder • Digital Product Studio
+              Freelance Web Development
             </div>
           </div>
         </div>
